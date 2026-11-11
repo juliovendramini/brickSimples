@@ -1,0 +1,1662 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <toolboxcategories>CAT_BRICK,CAT_BRICK_SERVOS,CAT_BRICK_SENSORS,CAT_BRICK_SOUND,CAT_BRICK_KEYBOARD,CAT_BRICK_TELA,CAT_LOGIC,CAT_LOOPS,CAT_MATH,CAT_ARRAY,CAT_TEXT,CAT_VARIABLES,CAT_FUNCTIONS,CAT_ARDUINO</toolboxcategories>
+  <toolbox>toolbox_pacoca</toolbox>
+  <block type="base_setup_loop" id="9k:+!#mfYR}3CxaM7sFM" x="20" y="20">
+    <statement name="DO">
+      <block type="base_comment" id="xbRY+cgHgBH2Xj.h!gbt">
+        <field name="TEXT">Aula 7 - Portaria com RFID (versao com tela)</field>
+        <next>
+          <block type="base_comment" id="YbsN6mH!9mds8(N0@S3y">
+            <field name="TEXT">Leitor RFID na I2C-2, tela na I2C-5, teclado na I2C-3 e servo (cancela) na S1.</field>
+            <next>
+              <block type="base_comment" id="eK0V=6FVo,P^;ICAIEK5">
+                <field name="TEXT">Botao 2: cadastrar o proximo cartao. Botao 1: remover o proximo cartao. 3: cancela. 4: lista.</field>
+                <next>
+                  <block type="base_comment" id="f{*b99TD}ZKyxYaA:CEW">
+                    <field name="TEXT">modo: 0 = normal (cartao = pedido de entrada), 1 = cadastrar, 2 = remover. 10 s sem cartao: volta ao normal.</field>
+                    <next>
+                      <block type="base_comment" id="2DK[7nk@1Iuv6R3_I8ZX">
+                        <field name="TEXT">O cartao e so um numero (o UID). Cadastrar = guardar no vetor cadastrados; reconhecer = procurar no vetor.</field>
+                        <next>
+                          <block type="creer_tableau" id="x%#cI4oi!V?=O/j7;]8U">
+                            <mutation dim="1"></mutation>
+                            <field name="VAR">cadastrados</field>
+                            <field name="type">LARGE_UNS_NUMBER</field>
+                            <field name="dim">1</field>
+                            <field name="choix">c1</field>
+                            <value name="D0">
+                              <block type="math_number" id="bs[oxpUL!YudC,jLI:6o">
+                                <field name="NUM">8</field>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="variables_set_init" id=".(mCdpy?1Er[sDfcw#d6">
+                                <field name="VAR">total</field>
+                                <field name="VARIABLE_SETTYPE_TYPE">NUMBER</field>
+                                <value name="VALUE">
+                                  <block type="math_number" id="05T/km~2husDeb34=)P+">
+                                    <field name="NUM">0</field>
+                                  </block>
+                                </value>
+                                <next>
+                                  <block type="variables_set_init" id="th~w.?Lgwgm=ssLhcK9|">
+                                    <field name="VAR">modo</field>
+                                    <field name="VARIABLE_SETTYPE_TYPE">NUMBER</field>
+                                    <value name="VALUE">
+                                      <block type="math_number" id="g_fWd75:#8y7|]},5QE9">
+                                        <field name="NUM">0</field>
+                                      </block>
+                                    </value>
+                                    <next>
+                                      <block type="variables_set_init" id="tws=%B/cJEYNjM;p!5J?">
+                                        <field name="VAR">inicioModo</field>
+                                        <field name="VARIABLE_SETTYPE_TYPE">LARGE_NUMBER</field>
+                                        <value name="VALUE">
+                                          <block type="math_number" id="Kh^{~(msQvS.jz(N;{F3">
+                                            <field name="NUM">0</field>
+                                          </block>
+                                        </value>
+                                        <next>
+                                          <block type="variables_set_init" id="_g2dF?9Cnsf]}*OB*Lp;">
+                                            <field name="VAR">uid</field>
+                                            <field name="VARIABLE_SETTYPE_TYPE">LARGE_UNS_NUMBER</field>
+                                            <value name="VALUE">
+                                              <block type="math_number" id="!]yju(%z.:vK#l=Xd|=D">
+                                                <field name="NUM">0</field>
+                                              </block>
+                                            </value>
+                                            <next>
+                                              <block type="variables_set_init" id="jhm-/Un2vKxFYj;y+afO">
+                                                <field name="VAR">pos</field>
+                                                <field name="VARIABLE_SETTYPE_TYPE">NUMBER</field>
+                                                <value name="VALUE">
+                                                  <block type="math_number" id="-zxJPAZem4,Tt3QSx%fB">
+                                                    <field name="NUM">-1</field>
+                                                  </block>
+                                                </value>
+                                                <next>
+                                                  <block type="variables_set_init" id="}pRLyhl4XPTiMz%TA6Mw">
+                                                    <field name="VAR">achou</field>
+                                                    <field name="VARIABLE_SETTYPE_TYPE">NUMBER</field>
+                                                    <value name="VALUE">
+                                                      <block type="math_number" id="sjEhO-O]Bo1+~ZJW@K{j">
+                                                        <field name="NUM">-1</field>
+                                                      </block>
+                                                    </value>
+                                                    <next>
+                                                      <block type="variables_set_init" id="8W`_M8=9v;VnS(|1_4gu">
+                                                        <field name="VAR">i</field>
+                                                        <field name="VARIABLE_SETTYPE_TYPE">NUMBER</field>
+                                                        <value name="VALUE">
+                                                          <block type="math_number" id="{l]tSsG:SL/|noEs~8!Z">
+                                                            <field name="NUM">0</field>
+                                                          </block>
+                                                        </value>
+                                                        <next>
+                                                          <block type="variables_set_init" id="cAqjZsMj39%;f%9O=dSI">
+                                                            <field name="VAR">b</field>
+                                                            <field name="VARIABLE_SETTYPE_TYPE">NUMBER</field>
+                                                            <value name="VALUE">
+                                                              <block type="math_number" id="cuFYK^e0Sc{%UQN:(:NK">
+                                                                <field name="NUM">0</field>
+                                                              </block>
+                                                            </value>
+                                                            <next>
+                                                              <block type="brick_servo_mover" id="8}S*FT@2tO8EXVFO=+w|">
+                                                                <field name="PORTA">PORTA_SERVO_1</field>
+                                                                <value name="ANGULO">
+                                                                  <block type="math_number" id="Gjy$-Y0=Wh^F.3WJw?Jc">
+                                                                    <field name="NUM">0</field>
+                                                                  </block>
+                                                                </value>
+                                                                <next>
+                                                                  <block type="procedures_callnoreturn" id="3|Oqu{P7mvsTXh,wqq8Z">
+                                                                    <mutation name="desenhaTela"></mutation>
+                                                                  </block>
+                                                                </next>
+                                                              </block>
+                                                            </next>
+                                                          </block>
+                                                        </next>
+                                                      </block>
+                                                    </next>
+                                                  </block>
+                                                </next>
+                                              </block>
+                                            </next>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+    <statement name="LOOP">
+      <block type="brick_atualizabrick" id="(*.K|7Q3M*q82?8fHW=9">
+        <next>
+          <block type="controls_if" id="gTMlRKZYb:A6inWqM6wK">
+            <value name="IF0">
+              <block type="brick_teclado_apertou" id="s}Dh7r+k!qRKhaz92MGN">
+                <field name="PORTA">PORTA_I2C_3</field>
+                <value name="BOTAO">
+                  <block type="math_number" id="?8,%@J`OKb[sg^;:eh{A">
+                    <field name="NUM">2</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="variables_set" id="Nw{?M1zPa-aBrjT_D5T)">
+                <field name="VAR">modo</field>
+                <value name="VALUE">
+                  <block type="math_number" id=";/Y0%O`sK-a4Zywn(~aA">
+                    <field name="NUM">1</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="variables_set" id="}FK_m$|l/]/[^xm3SH4$">
+                    <field name="VAR">inicioModo</field>
+                    <value name="VALUE">
+                      <block type="millis" id="+3PO9%w5R/ZcP|:P]=FC"></block>
+                    </value>
+                    <next>
+                      <block type="procedures_callnoreturn" id="kw%YWYTW]uUYay!.o.48">
+                        <mutation name="mostraModo"></mutation>
+                        <next>
+                          <block type="procedures_callnoreturn" id=";IPSdEMx!^/SejO}L}V{">
+                            <mutation name="escreveLinha">
+                              <arg name="linha"></arg>
+                              <arg name="texto"></arg>
+                            </mutation>
+                            <value name="ARG0">
+                              <block type="math_number" id="Spsed547ud|;oI:q~`Ut">
+                                <field name="NUM">4</field>
+                              </block>
+                            </value>
+                            <value name="ARG1">
+                              <block type="text" id="keUp|m(c67rM6k7x=]8%">
+                                <field name="TEXT">Aproxime o cartao</field>
+                              </block>
+                            </value>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </statement>
+            <next>
+              <block type="controls_if" id="l3_uQ(;EwE3o1b#4*-p|">
+                <value name="IF0">
+                  <block type="brick_teclado_apertou" id="GR(XxW`(!vK|u3{_y3O9">
+                    <field name="PORTA">PORTA_I2C_3</field>
+                    <value name="BOTAO">
+                      <block type="math_number" id="!SZCAfwj95EZ#kQ,L:Vg">
+                        <field name="NUM">1</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="variables_set" id="70aM^RTKM1-k#zAZKv:r">
+                    <field name="VAR">modo</field>
+                    <value name="VALUE">
+                      <block type="math_number" id="QNgMGiqKF(2l]pdHI;K`">
+                        <field name="NUM">2</field>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="variables_set" id="`s|k-,=oLNkPOL6X$KB.">
+                        <field name="VAR">inicioModo</field>
+                        <value name="VALUE">
+                          <block type="millis" id="|17koH+HzgF(BwtP;?p2"></block>
+                        </value>
+                        <next>
+                          <block type="procedures_callnoreturn" id="^PNR!a!Sa#~a=dXg967E">
+                            <mutation name="mostraModo"></mutation>
+                            <next>
+                              <block type="procedures_callnoreturn" id="A[s;X]2GC.%%?QzQ{FC}">
+                                <mutation name="escreveLinha">
+                                  <arg name="linha"></arg>
+                                  <arg name="texto"></arg>
+                                </mutation>
+                                <value name="ARG0">
+                                  <block type="math_number" id="^sph|fop44EmQKW:@qv3">
+                                    <field name="NUM">4</field>
+                                  </block>
+                                </value>
+                                <value name="ARG1">
+                                  <block type="text" id="T55kCIB^|1K:s0zm2ypD">
+                                    <field name="TEXT">Aproxime o cartao</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+                <next>
+                  <block type="controls_if" id="Yjrw3DU|Gm}KavHYkP:)">
+                    <value name="IF0">
+                      <block type="logic_operation" id="J=?Ke@Y/W=bCUif0RoDB">
+                        <field name="OP">AND</field>
+                        <value name="A">
+                          <block type="brick_teclado_apertou" id="=,n8Z5s^Zdr$ZX6{KDl}">
+                            <field name="PORTA">PORTA_I2C_3</field>
+                            <value name="BOTAO">
+                              <block type="math_number" id="L|pernskBInbK:[huYuJ">
+                                <field name="NUM">3</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="logic_compare" id="_~wz:3y+ZeOjQs7pzW8?">
+                            <field name="OP">NEQ</field>
+                            <value name="A">
+                              <block type="variables_get" id="Nu;GWVTn*FnAdVPQR+df">
+                                <field name="VAR">modo</field>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <block type="math_number" id="NdQz$9en6rx=IoQ]0FHo">
+                                <field name="NUM">0</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <statement name="DO0">
+                      <block type="variables_set" id="DPy41xg5#OGHPnWRv$EQ">
+                        <field name="VAR">modo</field>
+                        <value name="VALUE">
+                          <block type="math_number" id="+Gf;imig~T668wDWY`v[">
+                            <field name="NUM">0</field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="procedures_callnoreturn" id="/O3[G62WC+/r]=r!aVgj">
+                            <mutation name="mostraModo"></mutation>
+                            <next>
+                              <block type="procedures_callnoreturn" id="/Z3`6M/1xE0$9/(0VNGL">
+                                <mutation name="escreveLinha">
+                                  <arg name="linha"></arg>
+                                  <arg name="texto"></arg>
+                                </mutation>
+                                <value name="ARG0">
+                                  <block type="math_number" id="EmLvVTL|*X}EENxN%g6Q">
+                                    <field name="NUM">4</field>
+                                  </block>
+                                </value>
+                                <value name="ARG1">
+                                  <block type="text" id="HGru^5AY/nqA?O7VuB#r">
+                                    <field name="TEXT">Cancelado</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </statement>
+                    <next>
+                      <block type="controls_if" id="P6n+ZFDS@$H!9AzE}GbI">
+                        <value name="IF0">
+                          <block type="brick_teclado_apertou" id="cU~OanB4?)B;XQc0w)$.">
+                            <field name="PORTA">PORTA_I2C_3</field>
+                            <value name="BOTAO">
+                              <block type="math_number" id="MSb1AgwTt@4Nx@97ZTET">
+                                <field name="NUM">4</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <statement name="DO0">
+                          <block type="procedures_callnoreturn" id=";[!:^)Yne=5_#4%X1.@o">
+                            <mutation name="mostraLista"></mutation>
+                          </block>
+                        </statement>
+                        <next>
+                          <block type="controls_if" id="$/E6g/HP8I}0-4@r2_r?">
+                            <value name="IF0">
+                              <block type="logic_operation" id="Y%rgs~}w}pw7i!`zBf/h">
+                                <field name="OP">AND</field>
+                                <value name="A">
+                                  <block type="logic_compare" id="F,pEu!_wt@-}^RRGW+F$">
+                                    <field name="OP">NEQ</field>
+                                    <value name="A">
+                                      <block type="variables_get" id=":K1/4!MxS*3!fRfm,sL.">
+                                        <field name="VAR">modo</field>
+                                      </block>
+                                    </value>
+                                    <value name="B">
+                                      <block type="math_number" id="HU6|{TYV@u[TvbW|=(dl">
+                                        <field name="NUM">0</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <value name="B">
+                                  <block type="logic_compare" id="Ks!S{;6t_kABkhs453w;">
+                                    <field name="OP">GT</field>
+                                    <value name="A">
+                                      <block type="math_arithmetic" id="[(fF?Zgb-^KQS;|E96qM">
+                                        <field name="OP">MINUS</field>
+                                        <value name="A">
+                                          <block type="millis" id="S:)UH87jw7QVAi|c!#,="></block>
+                                        </value>
+                                        <value name="B">
+                                          <block type="variables_get" id="]Aw=sZV}IjCB*OnH[i%,">
+                                            <field name="VAR">inicioModo</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                    <value name="B">
+                                      <block type="math_number" id=")0[:aW#@dt9(T:de}nL=">
+                                        <field name="NUM">10000</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <statement name="DO0">
+                              <block type="variables_set" id="Xx|fC0s%%+4p~vGf4j(U">
+                                <field name="VAR">modo</field>
+                                <value name="VALUE">
+                                  <block type="math_number" id="bZ?QmF]kVunX]f{B#Nrp">
+                                    <field name="NUM">0</field>
+                                  </block>
+                                </value>
+                                <next>
+                                  <block type="procedures_callnoreturn" id="~tgPnD*Yef%Pybj!=[F]">
+                                    <mutation name="mostraModo"></mutation>
+                                    <next>
+                                      <block type="procedures_callnoreturn" id="$iYgIr9ds9fQZu_/j:u0">
+                                        <mutation name="escreveLinha">
+                                          <arg name="linha"></arg>
+                                          <arg name="texto"></arg>
+                                        </mutation>
+                                        <value name="ARG0">
+                                          <block type="math_number" id="qTy8n#(ZS2msX.P!_2[C">
+                                            <field name="NUM">4</field>
+                                          </block>
+                                        </value>
+                                        <value name="ARG1">
+                                          <block type="text" id=",]rxNz/6O,RWm@JK:;^`">
+                                            <field name="TEXT">Tempo esgotado</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </next>
+                              </block>
+                            </statement>
+                            <next>
+                              <block type="controls_if" id="OwF-(XcUGMx}l,B][I!C">
+                                <value name="IF0">
+                                  <block type="brick_rfid_cartao" id="C!g)ls6Ogm_eY`A!0~Or">
+                                    <field name="PORTA">PORTA_I2C_2</field>
+                                    <field name="DETECCAO">cartaoNovo</field>
+                                  </block>
+                                </value>
+                                <statement name="DO0">
+                                  <block type="variables_set" id="Fj@cO0ym$#D`dF_=zd(t">
+                                    <field name="VAR">uid</field>
+                                    <value name="VALUE">
+                                      <block type="brick_rfid_uid" id="v]dOlf|gAM(A`d@8~tC?">
+                                        <field name="PORTA">PORTA_I2C_2</field>
+                                      </block>
+                                    </value>
+                                    <next>
+                                      <block type="variables_set" id="l7)=hhMG6rY0$8bh/*di">
+                                        <field name="VAR">pos</field>
+                                        <value name="VALUE">
+                                          <block type="procedures_callreturn" id="YGPUXj$Tz.}#)zz||2uk">
+                                            <mutation name="procura">
+                                              <arg name="uidProcurado"></arg>
+                                            </mutation>
+                                            <value name="ARG0">
+                                              <block type="variables_get" id=")d;pPq0]KRL61X8204}q">
+                                                <field name="VAR">uid</field>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </value>
+                                        <next>
+                                          <block type="procedures_callnoreturn" id="OF-=|OwhS2!CM7$5B9di">
+                                            <mutation name="mostraUid"></mutation>
+                                            <next>
+                                              <block type="controls_if" id="eO=o%pagvBr2$/M.~DF:">
+                                                <mutation else="1"></mutation>
+                                                <value name="IF0">
+                                                  <block type="logic_compare" id="~d/^q|us;2X9|xBE1Vs8">
+                                                    <field name="OP">EQ</field>
+                                                    <value name="A">
+                                                      <block type="variables_get" id="zS,}^cu:K[?KxCGNlJLC">
+                                                        <field name="VAR">modo</field>
+                                                      </block>
+                                                    </value>
+                                                    <value name="B">
+                                                      <block type="math_number" id="X11r)/qi[PLsn+gMy`Vy">
+                                                        <field name="NUM">0</field>
+                                                      </block>
+                                                    </value>
+                                                  </block>
+                                                </value>
+                                                <statement name="DO0">
+                                                  <block type="procedures_callnoreturn" id="bG7S6sCbvK%XU7PyZaiV">
+                                                    <mutation name="pedidoDeEntrada"></mutation>
+                                                  </block>
+                                                </statement>
+                                                <statement name="ELSE">
+                                                  <block type="controls_if" id="WkaBr:zq0_FTvFpWF$k^">
+                                                    <value name="IF0">
+                                                      <block type="logic_compare" id="$Xg~W`:~p66iR:PNx*${">
+                                                        <field name="OP">EQ</field>
+                                                        <value name="A">
+                                                          <block type="variables_get" id="u!ZHRD=^qAjeIeDF^,E8">
+                                                            <field name="VAR">modo</field>
+                                                          </block>
+                                                        </value>
+                                                        <value name="B">
+                                                          <block type="math_number" id="W;SE:qheqnhttMW:+o$s">
+                                                            <field name="NUM">1</field>
+                                                          </block>
+                                                        </value>
+                                                      </block>
+                                                    </value>
+                                                    <statement name="DO0">
+                                                      <block type="procedures_callnoreturn" id="qD3)r]?*=_2r/7Y@Fv@.">
+                                                        <mutation name="cadastra"></mutation>
+                                                      </block>
+                                                    </statement>
+                                                    <next>
+                                                      <block type="controls_if" id="*T.K$huZib{Kc;6krpv/">
+                                                        <value name="IF0">
+                                                          <block type="logic_compare" id="BWft-_1@L3G%`3R[9v|m">
+                                                            <field name="OP">EQ</field>
+                                                            <value name="A">
+                                                              <block type="variables_get" id="[ao1ZuUXLukPGtFIdlb@">
+                                                                <field name="VAR">modo</field>
+                                                              </block>
+                                                            </value>
+                                                            <value name="B">
+                                                              <block type="math_number" id="w]XAo?uGu^JoF@P.i;%E">
+                                                                <field name="NUM">2</field>
+                                                              </block>
+                                                            </value>
+                                                          </block>
+                                                        </value>
+                                                        <statement name="DO0">
+                                                          <block type="procedures_callnoreturn" id="W8t6_M#J0rw;g6}0JWv~">
+                                                            <mutation name="removeCartao"></mutation>
+                                                          </block>
+                                                        </statement>
+                                                        <next>
+                                                          <block type="variables_set" id="Xm+mr/5+t|JX)0IXJnJu">
+                                                            <field name="VAR">modo</field>
+                                                            <value name="VALUE">
+                                                              <block type="math_number" id="un~0*r8i0e,=s*oYZZzl">
+                                                                <field name="NUM">0</field>
+                                                              </block>
+                                                            </value>
+                                                            <next>
+                                                              <block type="procedures_callnoreturn" id="k*3/XbEgeFR76FSRi[MC">
+                                                                <mutation name="mostraModo"></mutation>
+                                                                <next>
+                                                                  <block type="procedures_callnoreturn" id="(=.$Z$GT_0r8EC5UMKlN">
+                                                                    <mutation name="mostraTotal"></mutation>
+                                                                  </block>
+                                                                </next>
+                                                              </block>
+                                                            </next>
+                                                          </block>
+                                                        </next>
+                                                      </block>
+                                                    </next>
+                                                  </block>
+                                                </statement>
+                                              </block>
+                                            </next>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </statement>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defreturn" id="GD3:Io*!p9_)CZ}2-0?]" x="1066" y="20">
+    <mutation>
+      <arg name="uidProcurado" type="LARGE_UNS_NUMBER"></arg>
+    </mutation>
+    <field name="NAME">procura</field>
+    <field name="type">NUMBER</field>
+    <comment pinned="false" h="80" w="260">Busca linear: olha cada posicao da lista, da 0 ate total-1. Devolve a posicao do cartao ou -1 se nao achou.</comment>
+    <statement name="STACK">
+      <block type="variables_set" id="5aBUq#k.tI)7nQWO[9n=">
+        <field name="VAR">achou</field>
+        <value name="VALUE">
+          <block type="math_number" id="Sc,vUH_+3C1y*._K*Oe*">
+            <field name="NUM">-1</field>
+          </block>
+        </value>
+        <next>
+          <block type="variables_set" id="Ac-cY8$XR21O!,w6`*jb">
+            <field name="VAR">i</field>
+            <value name="VALUE">
+              <block type="math_number" id="r*vD7T4DK[{IIG$^I7z%">
+                <field name="NUM">0</field>
+              </block>
+            </value>
+            <next>
+              <block type="controls_whileUntil" id="bH]{[]D?{~8ycI)@~0uN">
+                <field name="MODE">WHILE</field>
+                <value name="BOOL">
+                  <block type="logic_compare" id=";@t2)XfezhbCmtd;Z/Te">
+                    <field name="OP">LT</field>
+                    <value name="A">
+                      <block type="variables_get" id="|ccQBPJ#piIz(,Nx$S#l">
+                        <field name="VAR">i</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="variables_get" id="`[VyHlIWPS%PSs)8O{ix">
+                        <field name="VAR">total</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO">
+                  <block type="controls_if" id="%Jw}84c3K^f4G!!{i8x-">
+                    <value name="IF0">
+                      <block type="logic_compare" id="HEY3^]wfyM5B$$#xOY3B">
+                        <field name="OP">EQ</field>
+                        <value name="A">
+                          <block type="tableau_getIndex" id="KDjax`eO)])#}!A$_O+b">
+                            <mutation dim="1"></mutation>
+                            <field name="VAR">cadastrados</field>
+                            <field name="dim">1</field>
+                            <value name="D0">
+                              <block type="variables_get" id="FWXgm,#}r1f2;Evw5Ihm">
+                                <field name="VAR">i</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="variables_get" id="1|P.(ydqZws)1OD~yOTu">
+                            <field name="VAR">uidProcurado</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <statement name="DO0">
+                      <block type="variables_set" id="O=jh8tPUkq=u2xNZWoQW">
+                        <field name="VAR">achou</field>
+                        <value name="VALUE">
+                          <block type="variables_get" id="t=^i@jiL#p*?b2(^XqN_">
+                            <field name="VAR">i</field>
+                          </block>
+                        </value>
+                      </block>
+                    </statement>
+                    <next>
+                      <block type="math_change" id="4BiXD+k=q**Tq#Mh.23i">
+                        <field name="VAR">i</field>
+                        <value name="DELTA">
+                          <block type="math_number" id="t(MQ6A{iJhce;6$b%5G/">
+                            <field name="NUM">1</field>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+    <value name="RETURN">
+      <block type="variables_get" id="NND:-!L+}li[Q/?oA$].">
+        <field name="VAR">achou</field>
+      </block>
+    </value>
+  </block>
+  <block type="procedures_defnoreturn" id="0-M`2hI]ebv2eH`(79;2" x="1831" y="20">
+    <mutation>
+      <arg name="p" type="NUMBER"></arg>
+    </mutation>
+    <field name="NAME">removeDaLista</field>
+    <comment pinned="false" h="80" w="260">Tira da lista o cartao da posicao p: cada cartao depois dele anda uma posicao para a frente, para nao ficar buraco.</comment>
+    <statement name="STACK">
+      <block type="variables_set" id="BV;K$!Suh?m3apK)=+WM">
+        <field name="VAR">i</field>
+        <value name="VALUE">
+          <block type="variables_get" id="QoHeL$Q~v1HDU-;_^)+u">
+            <field name="VAR">p</field>
+          </block>
+        </value>
+        <next>
+          <block type="controls_whileUntil" id="z|@1(I}SZeULYJkAThM/">
+            <field name="MODE">WHILE</field>
+            <value name="BOOL">
+              <block type="logic_compare" id="FJj9ExhA-gK!AQV)(=kh">
+                <field name="OP">LT</field>
+                <value name="A">
+                  <block type="variables_get" id="},0K[vu8TumX=y4m7Zoj">
+                    <field name="VAR">i</field>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="math_arithmetic" id="fi*:Nm7R/,@QEPll7QHl">
+                    <field name="OP">MINUS</field>
+                    <value name="A">
+                      <block type="variables_get" id=")?pr,!8CDZ8RIacXA#_a">
+                        <field name="VAR">total</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="math_number" id="vJ;F`Q(QMA(*/}AF|:D0">
+                        <field name="NUM">1</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO">
+              <block type="fixer_tableau" id="RdQkbo^I/njpfoPfBZn-">
+                <mutation dim="1"></mutation>
+                <field name="VAR">cadastrados</field>
+                <field name="dim">1</field>
+                <value name="value">
+                  <block type="tableau_getIndex" id="#yF=`fZpXyAt96j`#]Ib">
+                    <mutation dim="1"></mutation>
+                    <field name="VAR">cadastrados</field>
+                    <field name="dim">1</field>
+                    <value name="D0">
+                      <block type="math_arithmetic" id=":w[[T6pM^%W;~3S~*JYq">
+                        <field name="OP">ADD</field>
+                        <value name="A">
+                          <block type="variables_get" id="6DVXu)SBgm1mrh6XLo3K">
+                            <field name="VAR">i</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="math_number" id="PIXvvM@FVT[v@cpc2H}[">
+                            <field name="NUM">1</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <value name="D0">
+                  <block type="variables_get" id="DgHN~Bigk*~1#NR-GVGY">
+                    <field name="VAR">i</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="math_change" id="uwm[^*zmANFd+H?5WGLQ">
+                    <field name="VAR">i</field>
+                    <value name="DELTA">
+                      <block type="math_number" id="9%i*,p![715rfh.eWNVC">
+                        <field name="NUM">1</field>
+                      </block>
+                    </value>
+                  </block>
+                </next>
+              </block>
+            </statement>
+            <next>
+              <block type="variables_set" id="d!_3u_[xM`V-V_,GqOXY">
+                <field name="VAR">total</field>
+                <value name="VALUE">
+                  <block type="math_arithmetic" id="._U5vXqyAJ.`?aO!]k:|">
+                    <field name="OP">MINUS</field>
+                    <value name="A">
+                      <block type="variables_get" id="#4t$Hc5rg7{unvQ`+i:Q">
+                        <field name="VAR">total</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="math_number" id="s2,G_LBt%}xRA-MhJJZ7">
+                        <field name="NUM">1</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="mI!6?6DCv=fZn+[7DETi" x="1066" y="384">
+    <field name="NAME">esperaBotao</field>
+    <comment pinned="false" h="80" w="260">Fica esperando ate algum botao ser apertado. Depois, b guarda qual foi (1 a 4).</comment>
+    <statement name="STACK">
+      <block type="variables_set" id="R@p~/06R5=6b7}6ky0_C">
+        <field name="VAR">b</field>
+        <value name="VALUE">
+          <block type="math_number" id="-s5#ctE2ex8pU:eG8cD?">
+            <field name="NUM">0</field>
+          </block>
+        </value>
+        <next>
+          <block type="controls_whileUntil" id="$}oW[1-(7@R,/IxGZI3j">
+            <field name="MODE">WHILE</field>
+            <value name="BOOL">
+              <block type="logic_compare" id=",C`z1}gh!GD,`]3vyqVj">
+                <field name="OP">EQ</field>
+                <value name="A">
+                  <block type="variables_get" id="J{W6A3QX-)oW8p9Q_Pg4">
+                    <field name="VAR">b</field>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="math_number" id="_d7{2C6TsuA8ckzSFY[t">
+                    <field name="NUM">0</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO">
+              <block type="brick_atualizabrick" id="b;={z+x|zjc|p3citb[C">
+                <next>
+                  <block type="controls_for" id="uA-Ic$U*rYzX[V[[j9x|">
+                    <field name="VAR">k</field>
+                    <value name="FROM">
+                      <block type="math_number" id="9wb9^)55Z`%dM`Lnz$=9">
+                        <field name="NUM">1</field>
+                      </block>
+                    </value>
+                    <value name="TO">
+                      <block type="math_number" id="d@3g!,`uC/WP:*F{WR%?">
+                        <field name="NUM">4</field>
+                      </block>
+                    </value>
+                    <value name="BY">
+                      <block type="math_number" id="af6_s.ab7RFse6K2AKx~">
+                        <field name="NUM">1</field>
+                      </block>
+                    </value>
+                    <statement name="DO">
+                      <block type="controls_if" id="TE0*Q/UH|Ax3Dez1{]a(">
+                        <value name="IF0">
+                          <block type="brick_teclado_apertou" id="O)bLu=~Alay;uOTb(qR5">
+                            <field name="PORTA">PORTA_I2C_3</field>
+                            <value name="BOTAO">
+                              <block type="variables_get" id="JKqOW1/VPn5IZowXao9#">
+                                <field name="VAR">k</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <statement name="DO0">
+                          <block type="variables_set" id="#d%c!193YDa*Ns+lM!#t">
+                            <field name="VAR">b</field>
+                            <value name="VALUE">
+                              <block type="variables_get" id="R.Lpf|vIEJ/)60JW8eD%">
+                                <field name="VAR">k</field>
+                              </block>
+                            </value>
+                          </block>
+                        </statement>
+                      </block>
+                    </statement>
+                  </block>
+                </next>
+              </block>
+            </statement>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="T$Nhher.O3pOmyQ!3T/u" x="1831" y="384">
+    <mutation>
+      <arg name="linha" type="NUMBER"></arg>
+      <arg name="texto" type="TEXT"></arg>
+    </mutation>
+    <field name="NAME">escreveLinha</field>
+    <comment pinned="false" h="80" w="260">Apaga a linha e escreve o texto nela.</comment>
+    <statement name="STACK">
+      <block type="brick_tela_limpa_linha" id="Q^a*w`;pORgGmL6GAmfJ">
+        <field name="PORTA">5</field>
+        <value name="LINHA">
+          <block type="variables_get" id="sAycgu8u=sh]_7/^sb6?">
+            <field name="VAR">linha</field>
+          </block>
+        </value>
+        <next>
+          <block type="brick_tela_print" id="q#Kc?6tf7y;u6Xc)~x|]">
+            <field name="PORTA">5</field>
+            <value name="TEXTO">
+              <block type="variables_get" id="*BbxHwr)Yk5W2{/BO22^">
+                <field name="VAR">texto</field>
+              </block>
+            </value>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="s+snrQIf=Ea..Y(amz2Q" x="1066" y="713">
+    <field name="NAME">mostraTotal</field>
+    <comment pinned="false" h="80" w="160">Descreva esta função...</comment>
+    <statement name="STACK">
+      <block type="brick_tela_limpa_linha" id="oPxI;9doybD{tfPIj$yw">
+        <field name="PORTA">5</field>
+        <value name="LINHA">
+          <block type="math_number" id="fR6ht4.VB({VpDgo|Al)">
+            <field name="NUM">1</field>
+          </block>
+        </value>
+        <next>
+          <block type="brick_tela_print" id="[}?X~JPD*fZR2GC@6r0N">
+            <field name="PORTA">5</field>
+            <value name="TEXTO">
+              <block type="text" id="fb.AM^,0#nif3a!o_`/E">
+                <field name="TEXT">Cartoes: </field>
+              </block>
+            </value>
+            <next>
+              <block type="brick_tela_print" id="%Ed5|T[$(yJQcP!p)uB~">
+                <field name="PORTA">5</field>
+                <value name="TEXTO">
+                  <block type="variables_get" id="hGigBsZaw(;8IxKHf1C/">
+                    <field name="VAR">total</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="brick_tela_print" id="I!m[]VK(J4_$6hUVyGoo">
+                    <field name="PORTA">5</field>
+                    <value name="TEXTO">
+                      <block type="text" id="-G3Ur-[wK,rL(|4INNYR">
+                        <field name="TEXT"> de </field>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="brick_tela_print" id="Q~nb{k/gi,WaW_LVVaQl">
+                        <field name="PORTA">5</field>
+                        <value name="TEXTO">
+                          <block type="math_number" id="fSDK74`xm3*vFchcfPY~">
+                            <field name="NUM">8</field>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="6(g.5yx{aPFjfxLVv#)X" x="1831" y="713">
+    <field name="NAME">mostraModo</field>
+    <comment pinned="false" h="80" w="260">Escreve o modo e acende o LED do botao do modo: 1 = remover, 2 = cadastrar.</comment>
+    <statement name="STACK">
+      <block type="controls_if" id="Gs3X/s0bQ?59@f0IUZ|w">
+        <mutation elseif="1" else="1"></mutation>
+        <value name="IF0">
+          <block type="logic_compare" id="%mrr!96!2/){5;!9;l[1">
+            <field name="OP">EQ</field>
+            <value name="A">
+              <block type="variables_get" id=")iC0uKJ;;xeg)5+|j3_8">
+                <field name="VAR">modo</field>
+              </block>
+            </value>
+            <value name="B">
+              <block type="math_number" id="oC#:})_X4i)cAnrYmeTP">
+                <field name="NUM">0</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="procedures_callnoreturn" id="RQ(RXuHpNR?[9H=,t1KT">
+            <mutation name="escreveLinha">
+              <arg name="linha"></arg>
+              <arg name="texto"></arg>
+            </mutation>
+            <value name="ARG0">
+              <block type="math_number" id="G):sWDqNa/-REiGw,$M:">
+                <field name="NUM">3</field>
+              </block>
+            </value>
+            <value name="ARG1">
+              <block type="text" id="Gi8PK2dQE3}Mi0$^2(ru">
+                <field name="TEXT">Modo: normal</field>
+              </block>
+            </value>
+          </block>
+        </statement>
+        <value name="IF1">
+          <block type="logic_compare" id="zKj|.yM?Mev8L[UFaGZH">
+            <field name="OP">EQ</field>
+            <value name="A">
+              <block type="variables_get" id="S2AC%FOff@51X+**sPCM">
+                <field name="VAR">modo</field>
+              </block>
+            </value>
+            <value name="B">
+              <block type="math_number" id="lw2GFITZizoYSRcv6,O6">
+                <field name="NUM">1</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO1">
+          <block type="procedures_callnoreturn" id="Fwph*^f)/xLX:mgh~Smu">
+            <mutation name="escreveLinha">
+              <arg name="linha"></arg>
+              <arg name="texto"></arg>
+            </mutation>
+            <value name="ARG0">
+              <block type="math_number" id="i?(=FYf=:|/tok-x%VZe">
+                <field name="NUM">3</field>
+              </block>
+            </value>
+            <value name="ARG1">
+              <block type="text" id="kJ6#*4CyFs}{MTE09Ixx">
+                <field name="TEXT">Modo: CADASTRAR</field>
+              </block>
+            </value>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="procedures_callnoreturn" id="y3]yH8j$og6;oT@A-wG8">
+            <mutation name="escreveLinha">
+              <arg name="linha"></arg>
+              <arg name="texto"></arg>
+            </mutation>
+            <value name="ARG0">
+              <block type="math_number" id="e?Oxg%_BHo%gcZ^jor@T">
+                <field name="NUM">3</field>
+              </block>
+            </value>
+            <value name="ARG1">
+              <block type="text" id="H=.zuO9jVE$I73}7AlAf">
+                <field name="TEXT">Modo: REMOVER</field>
+              </block>
+            </value>
+          </block>
+        </statement>
+        <next>
+          <block type="brick_teclado_led_valor" id="0xt#d{EV0FFeFOrb4Ae@">
+            <field name="PORTA">PORTA_I2C_3</field>
+            <value name="LED">
+              <block type="math_number" id="L_8;lq~3Y-`L}eX)6}95">
+                <field name="NUM">1</field>
+              </block>
+            </value>
+            <value name="ESTADO">
+              <block type="logic_compare" id="5K7w}WF:/3;F}tVm^|T{">
+                <field name="OP">EQ</field>
+                <value name="A">
+                  <block type="variables_get" id="~#d_)dKqO5t$QIKJq$/S">
+                    <field name="VAR">modo</field>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="math_number" id="Cza3|2{ksRI6iyGhOQN-">
+                    <field name="NUM">2</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <next>
+              <block type="brick_teclado_led_valor" id="cFDGT*H~!U9/0{`jdJ*,">
+                <field name="PORTA">PORTA_I2C_3</field>
+                <value name="LED">
+                  <block type="math_number" id="!C,B.^s?)@p-ykC`:Q[]">
+                    <field name="NUM">2</field>
+                  </block>
+                </value>
+                <value name="ESTADO">
+                  <block type="logic_compare" id="qBoO~(j/1+68[=MWLVZo">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block type="variables_get" id="],TcM~OM08UvSuIEZXy6">
+                        <field name="VAR">modo</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="math_number" id="ptMo4b,;PU@@sT)w(t7Q">
+                        <field name="NUM">1</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id=".nW/3:Jc|RCft2)T4+TK" x="1066" y="1245">
+    <field name="NAME">mostraUid</field>
+    <comment pinned="false" h="80" w="260">O UID e so um numero.</comment>
+    <statement name="STACK">
+      <block type="brick_tela_limpa_linha" id="u^l/uUd?3J|]knXY#+ra">
+        <field name="PORTA">5</field>
+        <value name="LINHA">
+          <block type="math_number" id="1}0AD,c#Q!?C3pZ[8Jcv">
+            <field name="NUM">5</field>
+          </block>
+        </value>
+        <next>
+          <block type="brick_tela_print" id="]MRF0hntaF:zJHpQ1B:Z">
+            <field name="PORTA">5</field>
+            <value name="TEXTO">
+              <block type="text" id="Xlmp*m^X5ULcX7a}xhI`">
+                <field name="TEXT">UID </field>
+              </block>
+            </value>
+            <next>
+              <block type="brick_tela_print" id="=QG;SAo[=]_+fV@c,Gn4">
+                <field name="PORTA">5</field>
+                <value name="TEXTO">
+                  <block type="variables_get" id="]e9jvaU7LAoc76KoH({;">
+                    <field name="VAR">uid</field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="InaRN5r~mO8,LMoqJSa7" x="1831" y="1245">
+    <field name="NAME">desenhaTela</field>
+    <comment pinned="false" h="80" w="160">Descreva esta função...</comment>
+    <statement name="STACK">
+      <block type="brick_tela_set_fonte" id="pfBv`c[qc=gs%:D@lkg$">
+        <field name="PORTA">5</field>
+        <field name="TAMANHO">PEQUENA</field>
+        <next>
+          <block type="procedures_callnoreturn" id="wMkEdkK@YCdLOdw*B5lA">
+            <mutation name="escreveLinha">
+              <arg name="linha"></arg>
+              <arg name="texto"></arg>
+            </mutation>
+            <value name="ARG0">
+              <block type="math_number" id="SU.6z2cw4)Acz=I_|WA:">
+                <field name="NUM">0</field>
+              </block>
+            </value>
+            <value name="ARG1">
+              <block type="text" id="%Wu{PX{J8|7`i{sd87`M">
+                <field name="TEXT">Portaria RFID</field>
+              </block>
+            </value>
+            <next>
+              <block type="procedures_callnoreturn" id="vk-Wm5L,AT%d@|hei59r">
+                <mutation name="mostraTotal"></mutation>
+                <next>
+                  <block type="procedures_callnoreturn" id="pkgKIbrCA:|gaR1x3P_|">
+                    <mutation name="mostraModo"></mutation>
+                    <next>
+                      <block type="procedures_callnoreturn" id="ERn-i~9qR^-K;WK;10./">
+                        <mutation name="escreveLinha">
+                          <arg name="linha"></arg>
+                          <arg name="texto"></arg>
+                        </mutation>
+                        <value name="ARG0">
+                          <block type="math_number" id="KW,5wKn2=5~)hpj%H^Yk">
+                            <field name="NUM">4</field>
+                          </block>
+                        </value>
+                        <value name="ARG1">
+                          <block type="text" id="gKa?:0,s%Gz4zO-m$mof">
+                            <field name="TEXT">Aproxime o cartao</field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="procedures_callnoreturn" id="J(}WeR=x_h+#(4VVJt3i">
+                            <mutation name="escreveLinha">
+                              <arg name="linha"></arg>
+                              <arg name="texto"></arg>
+                            </mutation>
+                            <value name="ARG0">
+                              <block type="math_number" id="#CgW^7|LBFAY/a+,)yn^">
+                                <field name="NUM">7</field>
+                              </block>
+                            </value>
+                            <value name="ARG1">
+                              <block type="text" id="h1uS903Io+8W!a65P#U/">
+                                <field name="TEXT">1- 2+ 3 sai 4 lista</field>
+                              </block>
+                            </value>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id=":I;RK(,:flFf!,c2iV5;" x="1066" y="1653">
+    <field name="NAME">mostraLista</field>
+    <comment pinned="false" h="80" w="260">Botao 4: a lista inteira, um cartao por linha.</comment>
+    <statement name="STACK">
+      <block type="brick_tela_set_fonte" id="+e~)4`eW]]zbD7l;TFy3">
+        <field name="PORTA">5</field>
+        <field name="TAMANHO">PEQUENA</field>
+        <next>
+          <block type="controls_if" id="JfHNtkAYjNnI1h`85;Sp">
+            <value name="IF0">
+              <block type="logic_compare" id=".eD|V/6vMkt;XWvdINWm">
+                <field name="OP">EQ</field>
+                <value name="A">
+                  <block type="variables_get" id="tx3NdJ$kld-@4Vdn8SoL">
+                    <field name="VAR">total</field>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="math_number" id="3F/nUgB,+HxQ#6crPK06">
+                    <field name="NUM">0</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="procedures_callnoreturn" id="cKCTtR}NCk$0=h?~h{+X">
+                <mutation name="escreveLinha">
+                  <arg name="linha"></arg>
+                  <arg name="texto"></arg>
+                </mutation>
+                <value name="ARG0">
+                  <block type="math_number" id="Z]UJ,S!!5)0wQB4-qh/p">
+                    <field name="NUM">0</field>
+                  </block>
+                </value>
+                <value name="ARG1">
+                  <block type="text" id="Lg-kb[YB`;H/q]9YZFNS">
+                    <field name="TEXT">Lista vazia</field>
+                  </block>
+                </value>
+              </block>
+            </statement>
+            <next>
+              <block type="variables_set" id="I=Q8t(c}2(}#j#.jSYoE">
+                <field name="VAR">i</field>
+                <value name="VALUE">
+                  <block type="math_number" id="`lYnP0*e)bKe`rUJw}(_">
+                    <field name="NUM">0</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="controls_whileUntil" id="I~,?]VzXiH@rWps|Co,6">
+                    <field name="MODE">WHILE</field>
+                    <value name="BOOL">
+                      <block type="logic_compare" id="fxhd=/Fob0%FycbhhR=}">
+                        <field name="OP">LT</field>
+                        <value name="A">
+                          <block type="variables_get" id="9)p4jx1Aj`z_O5A5bXzm">
+                            <field name="VAR">i</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="variables_get" id="VrN]P$]#/77qiKDwLX8?">
+                            <field name="VAR">total</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <statement name="DO">
+                      <block type="brick_tela_set_cursor" id="9tV`CH;[~(#q3kd=w3%A">
+                        <field name="PORTA">5</field>
+                        <value name="COLUNA">
+                          <block type="math_number" id="i^]$-$A`NC+fbE3k(dR/">
+                            <field name="NUM">0</field>
+                          </block>
+                        </value>
+                        <value name="LINHA">
+                          <block type="variables_get" id="o^FD1eY+Olj4F58h4mfg">
+                            <field name="VAR">i</field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="brick_tela_print" id="/~iUuT*8{%Vep2s)0Uzs">
+                            <field name="PORTA">5</field>
+                            <value name="TEXTO">
+                              <block type="math_arithmetic" id="/hv*Kz%.,c*g`wwMY09l">
+                                <field name="OP">ADD</field>
+                                <value name="A">
+                                  <block type="variables_get" id=",Q`unXv==865TMSyv@w`">
+                                    <field name="VAR">i</field>
+                                  </block>
+                                </value>
+                                <value name="B">
+                                  <block type="math_number" id=",F^A+Z2we|=4j}WaSGwA">
+                                    <field name="NUM">1</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="brick_tela_print" id="oMmZXBchj,-%QTsaWu_L">
+                                <field name="PORTA">5</field>
+                                <value name="TEXTO">
+                                  <block type="text" id="CL9!y45q^kumo*^{h^oe">
+                                    <field name="TEXT">: </field>
+                                  </block>
+                                </value>
+                                <next>
+                                  <block type="brick_tela_print" id=":_sS^hPUnjJfH`X^xw49">
+                                    <field name="PORTA">5</field>
+                                    <value name="TEXTO">
+                                      <block type="tableau_getIndex" id="$Fkk)i4zHzuW]RBX_5%@">
+                                        <mutation dim="1"></mutation>
+                                        <field name="VAR">cadastrados</field>
+                                        <field name="dim">1</field>
+                                        <value name="D0">
+                                          <block type="variables_get" id="sW=JY@:}i0pkJ0n{K#4r">
+                                            <field name="VAR">i</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                    <next>
+                                      <block type="math_change" id="+NaxlO]Z+i$tr3VHkck,">
+                                        <field name="VAR">i</field>
+                                        <value name="DELTA">
+                                          <block type="math_number" id="$cf3q?(_ZN7!qKLwuIM~">
+                                            <field name="NUM">1</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </statement>
+                    <next>
+                      <block type="procedures_callnoreturn" id="s(hYZS9TaqVDunVjcE5y">
+                        <mutation name="esperaBotao"></mutation>
+                        <next>
+                          <block type="procedures_callnoreturn" id="N9q%_4`xEaH;[lJ_`mqS">
+                            <mutation name="desenhaTela"></mutation>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="IG!NZj6^,nAeUd}A_8Jq" x="1831" y="1653">
+    <field name="NAME">pedidoDeEntrada</field>
+    <comment pinned="false" h="80" w="260">Cartao na lista: abre a cancela por 3 s. Fora da lista: negado.</comment>
+    <statement name="STACK">
+      <block type="controls_if" id="I?sLFN2j@p2Bc!*lKkZ?">
+        <mutation else="1"></mutation>
+        <value name="IF0">
+          <block type="logic_compare" id="m_65s6|0nks+H,x~$M*s">
+            <field name="OP">LT</field>
+            <value name="A">
+              <block type="variables_get" id="*Uls2!-@pJ#gsw:{`W3-">
+                <field name="VAR">pos</field>
+              </block>
+            </value>
+            <value name="B">
+              <block type="math_number" id="@1tBIF5}|fg|8BvsF??J">
+                <field name="NUM">0</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="procedures_callnoreturn" id="K))M9i$Jers@^0q{=.9H">
+            <mutation name="escreveLinha">
+              <arg name="linha"></arg>
+              <arg name="texto"></arg>
+            </mutation>
+            <value name="ARG0">
+              <block type="math_number" id="4Ge,TxnY%`irSO-ub54$">
+                <field name="NUM">4</field>
+              </block>
+            </value>
+            <value name="ARG1">
+              <block type="text" id="_FJ9xKF(W3qI?YzZm6VT">
+                <field name="TEXT">NEGADO</field>
+              </block>
+            </value>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="brick_tela_limpa_linha" id="XC/j%9v2WCd$,F?f1hc~">
+            <field name="PORTA">5</field>
+            <value name="LINHA">
+              <block type="math_number" id="cfi(fmd+B[a#+Eyb$2$c">
+                <field name="NUM">4</field>
+              </block>
+            </value>
+            <next>
+              <block type="brick_tela_print" id="WXv-3Q%nFn`lH1,.-3zf">
+                <field name="PORTA">5</field>
+                <value name="TEXTO">
+                  <block type="text" id=",R{a5c)@%uxhwWi]a/GM">
+                    <field name="TEXT">LIBERADO: cartao </field>
+                  </block>
+                </value>
+                <next>
+                  <block type="brick_tela_print" id="t:qm?;l{_;VL_X(k2gBl">
+                    <field name="PORTA">5</field>
+                    <value name="TEXTO">
+                      <block type="math_arithmetic" id=",INn=;OErdjqYIy|KMOh">
+                        <field name="OP">ADD</field>
+                        <value name="A">
+                          <block type="variables_get" id="Sa-Ox^ysUz]T!^TN!GS]">
+                            <field name="VAR">pos</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="math_number" id="1KpI4jTsT62qzjGnACXI">
+                            <field name="NUM">1</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="brick_servo_mover" id="HMkY/^u@tKW)}^H`o8#O">
+                        <field name="PORTA">PORTA_SERVO_1</field>
+                        <value name="ANGULO">
+                          <block type="math_number" id="8DXUBjhQDa#7EAnEtV%~">
+                            <field name="NUM">90</field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="brick_espere" id="0|3~!0,3n(yF7X*gF}Nv">
+                            <value name="TEMPO">
+                              <block type="math_number" id="6[Vys(05);PR|dc%*aun">
+                                <field name="NUM">3000</field>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="brick_servo_mover" id="N`psd_mBJ4%[Abm3VNW:">
+                                <field name="PORTA">PORTA_SERVO_1</field>
+                                <value name="ANGULO">
+                                  <block type="math_number" id="]]yk|+u0$-|4v]iiy[:.">
+                                    <field name="NUM">0</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="GsZM5V5x*r:P@-/qe#9f" x="1066" y="2325">
+    <field name="NAME">cadastra</field>
+    <comment pinned="false" h="80" w="260">Guarda o UID no fim da parte usada do vetor (posicao total) e soma 1 no total.</comment>
+    <statement name="STACK">
+      <block type="controls_if" id=";JU8C8@cYo});0(=toe^">
+        <mutation elseif="1" else="1"></mutation>
+        <value name="IF0">
+          <block type="logic_compare" id="fvaV?%t@JfL;y)5)MRq;">
+            <field name="OP">GTE</field>
+            <value name="A">
+              <block type="variables_get" id="Y]-pix:uYTnCp7Tf2N}v">
+                <field name="VAR">pos</field>
+              </block>
+            </value>
+            <value name="B">
+              <block type="math_number" id="-U2mI|F6UG.Zfl001oRb">
+                <field name="NUM">0</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="procedures_callnoreturn" id="tOiiN.+?Pl0#Og_4U-6s">
+            <mutation name="escreveLinha">
+              <arg name="linha"></arg>
+              <arg name="texto"></arg>
+            </mutation>
+            <value name="ARG0">
+              <block type="math_number" id=";b.4h)#o()GoNvF.wF5B">
+                <field name="NUM">4</field>
+              </block>
+            </value>
+            <value name="ARG1">
+              <block type="text" id="Ktr_=KRL!NbLC^cCb#ZV">
+                <field name="TEXT">Ja estava na lista</field>
+              </block>
+            </value>
+          </block>
+        </statement>
+        <value name="IF1">
+          <block type="logic_compare" id="O:TAR]sy;[;BY#f9`bjb">
+            <field name="OP">EQ</field>
+            <value name="A">
+              <block type="variables_get" id="H7-x[Z1iW8]_xnp[xz4=">
+                <field name="VAR">total</field>
+              </block>
+            </value>
+            <value name="B">
+              <block type="math_number" id="rIgKD=we#n%f{tFqy-a0">
+                <field name="NUM">8</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO1">
+          <block type="procedures_callnoreturn" id="caFc+8NeR5qaq.Tb`znc">
+            <mutation name="escreveLinha">
+              <arg name="linha"></arg>
+              <arg name="texto"></arg>
+            </mutation>
+            <value name="ARG0">
+              <block type="math_number" id="y46[F^i1i_s`H!dphIZ,">
+                <field name="NUM">4</field>
+              </block>
+            </value>
+            <value name="ARG1">
+              <block type="text" id="NKq],@m]b7y/oYRM_Irk">
+                <field name="TEXT">Lista cheia</field>
+              </block>
+            </value>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="fixer_tableau" id="5O^huo;Z2O5i~E%q.oG8">
+            <mutation dim="1"></mutation>
+            <field name="VAR">cadastrados</field>
+            <field name="dim">1</field>
+            <value name="value">
+              <block type="variables_get" id="]f{[4OJmu5Mt/4C,!(5j">
+                <field name="VAR">uid</field>
+              </block>
+            </value>
+            <value name="D0">
+              <block type="variables_get" id="@ZfBw~g@lQZ:tCZTNoId">
+                <field name="VAR">total</field>
+              </block>
+            </value>
+            <next>
+              <block type="math_change" id="0R|ZLSw}br!Qc,4kOppp">
+                <field name="VAR">total</field>
+                <value name="DELTA">
+                  <block type="math_number" id="0fVC~wP}e*.IQab=SiHM">
+                    <field name="NUM">1</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="brick_tela_limpa_linha" id="ITV$$_sD!`lsc|yZXu:F">
+                    <field name="PORTA">5</field>
+                    <value name="LINHA">
+                      <block type="math_number" id="dslZ*y)vsj{qBNCj9CF3">
+                        <field name="NUM">4</field>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="brick_tela_print" id="0+:*`9@?E,?7SUU|iEg!">
+                        <field name="PORTA">5</field>
+                        <value name="TEXTO">
+                          <block type="text" id="G@;fSN,L*,$xYpRS[@/a">
+                            <field name="TEXT">Cadastrado: cartao </field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="brick_tela_print" id="nDzWNs_t%{2?]Xo;=i10">
+                            <field name="PORTA">5</field>
+                            <value name="TEXTO">
+                              <block type="variables_get" id="4+$PpkbuYK7k2%zG@rO-">
+                                <field name="VAR">total</field>
+                              </block>
+                            </value>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="#+??2ZQqYvdZJF:U1rsE" x="1831" y="2325">
+    <field name="NAME">removeCartao</field>
+    <comment pinned="false" h="80" w="160">Descreva esta função...</comment>
+    <statement name="STACK">
+      <block type="controls_if" id=";Rf^,CC%~t5-D1cmk^~~">
+        <mutation else="1"></mutation>
+        <value name="IF0">
+          <block type="logic_compare" id="pi97Vh`sc#FPO+Rtp/$Z">
+            <field name="OP">LT</field>
+            <value name="A">
+              <block type="variables_get" id="P^/r;^22uJ/,;3sr.kmw">
+                <field name="VAR">pos</field>
+              </block>
+            </value>
+            <value name="B">
+              <block type="math_number" id="ji4:tJqWAzB#)!jmn8Zz">
+                <field name="NUM">0</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="procedures_callnoreturn" id="WSPb3gox{:3xw`2/~%S;">
+            <mutation name="escreveLinha">
+              <arg name="linha"></arg>
+              <arg name="texto"></arg>
+            </mutation>
+            <value name="ARG0">
+              <block type="math_number" id="sgzG}G8,@gYPWC%@lDs0">
+                <field name="NUM">4</field>
+              </block>
+            </value>
+            <value name="ARG1">
+              <block type="text" id="RVyj7*Vi+HW.R*yWkdHL">
+                <field name="TEXT">Nao estava na lista</field>
+              </block>
+            </value>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="procedures_callnoreturn" id="{Pevg~!Z{_Wy~mtD`ud{">
+            <mutation name="removeDaLista">
+              <arg name="p"></arg>
+            </mutation>
+            <value name="ARG0">
+              <block type="variables_get" id="MRmX[+/^-Oc%+JbBmSoW">
+                <field name="VAR">pos</field>
+              </block>
+            </value>
+            <next>
+              <block type="procedures_callnoreturn" id="}M^.ZfP6,b.7=Fw_[@=j">
+                <mutation name="escreveLinha">
+                  <arg name="linha"></arg>
+                  <arg name="texto"></arg>
+                </mutation>
+                <value name="ARG0">
+                  <block type="math_number" id="HCcxfd-|`V7R?;K5O[A`">
+                    <field name="NUM">4</field>
+                  </block>
+                </value>
+                <value name="ARG1">
+                  <block type="text" id="nr8(YX;$]A0bBp7!|[?r">
+                    <field name="TEXT">Removido</field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+</xml>

@@ -28,3 +28,19 @@ MODO_CANCELA: Modo cancela.
 CANCELA_ABERTA: Cancela aberta.
 CANCELA_FECHADA: Cancela fechada.
 NADA_A_FRENTE: Nada à frente.
+
+# Aula 7 - RFID (controle de acesso)
+APROXIME_CARTAO: Aproxime o cartão.
+ACESSO_LIBERADO: Acesso liberado.
+ACESSO_NEGADO: Acesso negado.
+CARTAO: Cartão
+MODO_CADASTRAR: Aproxime o cartão para cadastrar.
+MODO_REMOVER: Aproxime o cartão para remover.
+CADASTRADO: Cadastrado.
+JA_CADASTRADO: Esse cartão já está cadastrado.
+REMOVIDO: Removido.
+NAO_CADASTRADO: Esse cartão não está cadastrado.
+LISTA_CHEIA: A lista está cheia.
+CARTOES_CADASTRADOS: Cartões cadastrados:
+TEMPO_ESGOTADO: Tempo esgotado.
+CANCELADO: Cancelado.
