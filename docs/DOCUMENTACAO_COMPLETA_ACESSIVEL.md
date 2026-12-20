@@ -130,6 +130,17 @@ Constantes importantes:
 - `MOTOR_INVERTIDO`
 - `MOTOR_NORMAL`
 
+### 5.1 Mapa da EEPROM
+
+A EEPROM do ATmega328PB tem 1024 bytes e guarda dados mesmo com o robo desligado.
+
+- Enderecos 0 a 511: reservados para as bibliotecas da brickSimples.
+- Em uso hoje: 100 a 144 para a calibracao do TCS34725 (9 bytes por porta, portas 1 a 5) e 200 a 210 para a calibracao do BMI160.
+- Enderecos 512 a 1023: livres para os programas dos alunos.
+- Os blocos de Memoria do Blockly usam a area dos alunos: 128 posicoes de 4 bytes, com a posicao 1 no endereco 512.
+- Constantes em `portas.h`: `EEPROM_FIM_BIBLIOTECAS` (511) e `EEPROM_INICIO_PROGRAMA` (512).
+- Uma biblioteca nova que precisar da EEPROM deve usar um espaco livre entre 0 e 511 e anotar no `portas.h`.
+
 ## 6. Classe principal `BrickSimples`
 
 A biblioteca expone um objeto global:

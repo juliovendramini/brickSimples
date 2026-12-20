@@ -34,6 +34,16 @@
 
 #define PINO_BATERIA A7
 
+// Mapa da EEPROM (1024 bytes no ATmega328PB)
+//   0 a 511    reservado para as bibliotecas da brickSimples. Em uso hoje:
+//                100 a 144  calibração do TCS34725 (9 bytes por porta, portas 1 a 5)
+//                200 a 210  calibração do BMI160
+//              Biblioteca nova que precisar da EEPROM: use um espaço livre aqui e anote acima.
+//   512 a 1023 programas dos alunos (os blocos de Memória do Blockly usam esta área:
+//              128 posições de 4 bytes, a posição 1 no endereço 512)
+#define EEPROM_FIM_BIBLIOTECAS 511
+#define EEPROM_INICIO_PROGRAMA 512
+
 
 //para cada tipo de sensor, eu devo definir uma struct com os pinos e descrição e 
 //depois criar as constantes dentro da classe Portas das portas que são compatíveis com aquele tipo de sensor

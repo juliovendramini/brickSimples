@@ -72,6 +72,10 @@
 #include "Teclado.h"
 #endif
 
+#ifdef SUPORTE_BARRAMENTO
+#include "barramento.h"
+#endif
+
 #include "interrupcoes.h"
 
 
